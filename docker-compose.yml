@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  waha:
+    image: devlikeapro/waha
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      # --- Configurações Básicas ---
+      - WHATSAPP_DEFAULT_ENGINE=WEBJS
+      - WHATSAPP_RESTART_ON_FAIL=True
+      
+      # --- Conexão com seu Python ---
+      - WHATSAPP_HOOK_URL=http://host.docker.internal:8000/webhook
+      - WHATSAPP_HOOK_EVENTS=*
+      
+      # Senha para o popup do navegador
+      - WHATSAPP_SWAGGER_USERNAME=admin
+      - WHATSAPP_SWAGGER_PASSWORD=admin
+      
+      # Chave para os botões do site funcionarem
+      - WHATSAPP_API_KEY=123456
+      
+      # --- Visualização ---
+      # Tenta desenhar o QR Code no terminal
+      - WAHA_PRINT_QR=True
